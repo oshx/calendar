@@ -101,6 +101,7 @@ export function evaluateSubstituteHoliday(year, month, date, holidays) {
     holidays.includes(LUNAR_NEW_YEAR_VALUE) ||
     holidays.includes(LUNAR_THANKS_GIVING_VALUE)
   ) {
+    let currentDay = new Date(year, month - 1, date);
     let dayBefore = new Date(year, month - 1, date - 1);
     let dayAfter = new Date(year, month - 1, date + 1);
     if (dayBefore.getDay() === 0) {
@@ -108,6 +109,9 @@ export function evaluateSubstituteHoliday(year, month, date, holidays) {
     }
     if (dayAfter.getDay() === 0) {
       dayAfter = new Date(year, month - 1, date + 1 + 1);
+    }
+    if (currentDay.getDay() === 0) {
+      currentDay = new Date(year, month - 1, date + 2);
     }
     addSubstituteHoliday({
       year: dayBefore.getFullYear(),
@@ -125,6 +129,14 @@ export function evaluateSubstituteHoliday(year, month, date, holidays) {
       holidayName: EMPTY_HOLIDAY_VALUE,
       dayAfter: 0,
       suffix: EMPTY_HOLIDAY_VALUE,
+      skipSat: true,
+    });
+    addSubstituteHoliday({
+      year: currentDay.getFullYear(),
+      month: currentDay.getMonth() + 1,
+      date: currentDay.getDate(),
+      holidayName: EMPTY_HOLIDAY_VALUE,
+      dayAfter: 0,
       skipSat: true,
     });
     return;
