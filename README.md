@@ -3,6 +3,7 @@
 
 `2025년 달력 기준`
 `2025-01-03 제작`
+`2027-01-01 대체 휴일 규칙 일부 수정`
 
 ## 접근 주소
 - [gitlab page](https://oshx.gitlab.io/calendar/)
